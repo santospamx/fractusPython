@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ stage.name }} - FrΔctus{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <h2>{{ stage.name }}</h2>
+        <p>{{ stage.description }}</p>
+        <p><strong>Recompensa:</strong> {{ stage.reward }} <span class="badge {{ stage.rarity }}">{{ rarities[stage.rarity] }}</span></p>
+    </div>
+
+    <form action="{{ url_for('main.avaliar') }}" method="post">
+        <input type="hidden" name="stage" value="{{ stage.level }}" />
+        {% for question in stage.questions %}
+            <div class="card question">
+                <label for="answer_{{ loop.index }}">{{ loop.index }}. {{ question.prompt }}</label>
+                <input type="text" id="answer_{{ loop.index }}" name="answer_{{ loop.index }}" placeholder="Digite sua resposta como 5/6 ou 1" />
+            </div>
+        {% endfor %}
+        <button type="submit">Enviar respostas</button>
+    </form>
+{% endblock %}

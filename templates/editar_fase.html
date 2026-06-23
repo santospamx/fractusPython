@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Editar Fase{% endblock %}
+
+{% block content %}
+
+<div class="card">
+
+    <h2>Editar Fase</h2>
+
+    <form method="POST">
+
+        <label>Nome:</label>
+        <input type="text" name="name" value="{{ stage.name }}" required>
+
+        <br><br>
+
+        <label>Descrição:</label>
+        <input type="text" name="description" value="{{ stage.description }}" required>
+
+        <br><br>
+
+        <label>Recompensa:</label>
+        <input type="text" name="reward" value="{{ stage.reward }}" required>
+
+        <br><br>
+
+        <label>Raridade:</label>
+
+        <select name="rarity">
+
+            <option value="common" {% if stage.rarity == 'common' %}selected{% endif %}>Comum</option>
+
+            <option value="rare" {% if stage.rarity == 'rare' %}selected{% endif %}>Raro</option>
+
+            <option value="epic" {% if stage.rarity == 'epic' %}selected{% endif %}>Épico</option>
+
+        </select>
+
+        <br><br>
+
+        <button type="submit">Atualizar</button>
+
+    </form>
+
+</div>
+
+{% endblock %}

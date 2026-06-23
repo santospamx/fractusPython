@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}Resultado - {{ stage.name }}{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <h2>Resultado da {{ stage.name }}</h2>
+        <p>Você acertou {{ correct }} de {{ total }} questões.</p>
+
+        {% if correct == total %}
+            <p>Parabéns! Você ganhou o item:</p>
+            <div class="card">
+                <strong>{{ item.name }}</strong>
+                <p>Raridade: <span class="badge {{ item.rarity }}">{{ rarities[item.rarity] }}</span></p>
+            </div>
+        {% else %}
+            <p>Estude as respostas abaixo e tente novamente para ganhar o item.</p>
+            <ul>
+                {% for error in errors %}
+                    <li><strong>{{ error.question }}</strong> — sua resposta: {{ error.given }}, resposta correta: {{ error.expected }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <a href="{{ url_for('main.home') }}"><button>Voltar ao início</button></a>
+        <a href="{{ url_for('main.fase', level=stage.level) }}"><button>Refazer fase</button></a>
+    </div>
+
+    <div class="card">
+        <h3>Itens no inventário</h3>
+        <p>Você já tem {{ inventory|length }} item(ns).</p>
+        <a href="{{ url_for('main.inventario') }}"><button>Ver inventário</button></a>
+    </div>
+{% endblock %}

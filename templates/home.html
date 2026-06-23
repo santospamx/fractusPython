@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}FrΔctus{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h2>FrΔctus</h2>
+
+    <p>
+        Domine as frações, complete desafios e desbloqueie recompensas especiais.
+    </p>
+
+    <br>
+
+    <a href="#fases">
+        <button>▶ Começar</button>
+    </a>
+
+    <a href="{{ url_for('main.inventario') }}">
+        <button>Inventário</button>
+    </a>
+
+    <a href="{{ url_for('main.nova_fase') }}">
+        <button>Gerenciar Fases</button>
+    </a>
+</div>
+
+<div id="fases">
+    {% for stage in stages %}
+    <div class="card">
+
+        <h3>{{ stage.name }}</h3>
+
+        <p>{{ stage.description }}</p>
+
+        <p>
+            <strong>Recompensa:</strong>
+            {{ stage.reward }}
+            <span class="badge {{ stage.rarity }}">
+                {{ rarities[stage.rarity] }}
+            </span>
+        </p>
+
+        <a href="{{ url_for('main.fase', level=stage.level) }}">
+            <button>Jogar</button>
+        </a>
+
+        <a href="{{ url_for('main.editar_fase', level=stage.level) }}">
+            <button>Editar</button>
+        </a>
+
+        <a href="{{ url_for('main.excluir_fase', level=stage.level) }}">
+            <button>Excluir</button>
+        </a>
+
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}FrΔctus MVC{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+    <div class="wrapper">
+        <header>
+            <div>
+                <h1>FrΔctus</h1>
+                <p>Aprenda frações e ganhe itens por cada fase completa.</p>
+            </div>
+            <nav>
+                <a href="{{ url_for('main.home') }}">Início</a>
+                <a href="{{ url_for('main.inventario') }}">Inventário</a>
+            </nav>
+        </header>
+
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Nova Fase{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h2>Nova Fase</h2>
+
+    <form method="POST">
+
+        <label>Nome:</label>
+        <input type="text" name="name" required>
+
+        <br><br>
+
+        <label>Descrição:</label>
+        <input type="text" name="description" required>
+
+        <br><br>
+
+        <label>Recompensa:</label>
+        <input type="text" name="reward" required>
+
+        <br><br>
+
+        <label>Raridade:</label>
+        <select name="rarity">
+            <option value="common">Comum</option>
+            <option value="rare">Raro</option>
+            <option value="epic">Épico</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Salvar</button>
+
+    </form>
+</div>
+
+{% endblock %}

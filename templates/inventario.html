@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Inventário - FrΔctus{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <h2>Inventário</h2>
+        <p>Veja seus itens ganhos ao completar as fases.</p>
+    </div>
+
+    {% for rarity, items in grouped.items() %}
+        <div class="card">
+            <h3>{{ rarities[rarity] }} <span class="badge {{ rarity }}">{{ rarity|capitalize }}</span></h3>
+            {% if items %}
+                <ul>
+                    {% for item in items %}
+                        <li>{{ item.name }} (Fase {{ item.level }})</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>Nenhum item {{ rarities[rarity]|lower }} ainda.</p>
+            {% endif %}
+        </div>
+    {% endfor %}
+{% endblock %}

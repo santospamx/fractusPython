@@ -1,0 +1,79 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f7fb;
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+.wrapper {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #d6dee9;
+}
+
+header h1 {
+  margin: 0;
+  color: #0f4c81;
+}
+
+nav a {
+  text-decoration: none;
+  color: #0f4c81;
+  margin-left: 18px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #d6dee9;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(15, 76, 129, 0.08);
+  padding: 20px;
+  margin-bottom: 18px;
+}
+
+button,
+input[type="submit"] {
+  background: #0f4c81;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 20px;
+  cursor: pointer;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d6dee9;
+  border-radius: 6px;
+  margin-top: 8px;
+  box-sizing: border-box;
+}
+
+.question {
+  margin-bottom: 16px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+.badge.common { background: #dbe9ff; color: #0f4c81; }
+.badge.rare { background: #ffe6cc; color: #b25500; }
+.badge.epic { background: #f5dbff; color: #6a0dad; }
+
+ul {
+  padding-left: 18px;
+}
